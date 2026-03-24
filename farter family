@@ -1,0 +1,1298 @@
+-- Create the main ScreenGui
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "PickupGUI"
+screenGui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+
+-- Create the main frame
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 450, 0, 520)
+frame.Position = UDim2.new(0.5, -225, 0.5, -260)
+frame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+frame.BackgroundTransparency = 0.1
+frame.BorderSizePixel = 0
+frame.Parent = screenGui
+
+-- Add corner rounding
+local uiCorner = Instance.new("UICorner")
+uiCorner.CornerRadius = UDim.new(0, 8)
+uiCorner.Parent = frame
+
+-- Create a draggable title bar
+local titleBar = Instance.new("Frame")
+titleBar.Size = UDim2.new(1, 0, 0, 30)
+titleBar.Position = UDim2.new(0, 0, 0, 0)
+titleBar.BackgroundColor3 = Color3.fromRGB(45, 45, 45)
+titleBar.BackgroundTransparency = 0.2
+titleBar.BorderSizePixel = 0
+titleBar.Parent = frame
+
+-- Add corner rounding to title bar
+local titleBarCorner = Instance.new("UICorner")
+titleBarCorner.CornerRadius = UDim.new(0, 8)
+titleBarCorner.Parent = titleBar
+
+-- Add a title text
+local titleText = Instance.new("TextLabel")
+titleText.Size = UDim2.new(1, -130, 1, 0)
+titleText.Position = UDim2.new(0, 10, 0, 0)
+titleText.Text = "Page 1: Pickup & Animations"
+titleText.TextColor3 = Color3.fromRGB(255, 255, 255)
+titleText.BackgroundTransparency = 1
+titleText.Font = Enum.Font.GothamBold
+titleText.TextSize = 12
+titleText.TextXAlignment = Enum.TextXAlignment.Left
+titleText.Parent = titleBar
+
+-- Add page toggle button (moved left)
+local pageButton = Instance.new("TextButton")
+pageButton.Size = UDim2.new(0, 60, 1, 0)
+pageButton.Position = UDim2.new(1, -120, 0, 0)
+pageButton.Text = "Page 2 →"
+pageButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+pageButton.BackgroundColor3 = Color3.fromRGB(80, 80, 80)
+pageButton.BackgroundTransparency = 0.5
+pageButton.BorderSizePixel = 0
+pageButton.Font = Enum.Font.GothamBold
+pageButton.TextSize = 11
+pageButton.Parent = titleBar
+
+local pageButtonCorner = Instance.new("UICorner")
+pageButtonCorner.CornerRadius = UDim.new(0, 4)
+pageButtonCorner.Parent = pageButton
+
+-- Add minimize button
+local minimizeButton = Instance.new("TextButton")
+minimizeButton.Size = UDim2.new(0, 30, 1, 0)
+minimizeButton.Position = UDim2.new(1, -60, 0, 0)
+minimizeButton.Text = "−"
+minimizeButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+minimizeButton.BackgroundColor3 = Color3.fromRGB(100, 100, 100)
+minimizeButton.BackgroundTransparency = 0.5
+minimizeButton.BorderSizePixel = 0
+minimizeButton.Font = Enum.Font.GothamBold
+minimizeButton.TextSize = 18
+minimizeButton.Parent = titleBar
+
+local minimizeButtonCorner = Instance.new("UICorner")
+minimizeButtonCorner.CornerRadius = UDim.new(0, 4)
+minimizeButtonCorner.Parent = minimizeButton
+
+-- Add a close button
+local closeButton = Instance.new("TextButton")
+closeButton.Size = UDim2.new(0, 30, 1, 0)
+closeButton.Position = UDim2.new(1, -30, 0, 0)
+closeButton.Text = "X"
+closeButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+closeButton.BackgroundColor3 = Color3.fromRGB(200, 60, 60)
+closeButton.BackgroundTransparency = 0.5
+closeButton.BorderSizePixel = 0
+closeButton.Font = Enum.Font.GothamBold
+closeButton.TextSize = 14
+closeButton.Parent = titleBar
+
+local closeButtonCorner = Instance.new("UICorner")
+closeButtonCorner.CornerRadius = UDim.new(0, 4)
+closeButtonCorner.Parent = closeButton
+
+-- Create a container for all the content
+local contentContainer = Instance.new("Frame")
+contentContainer.Size = UDim2.new(1, 0, 1, -30)
+contentContainer.Position = UDim2.new(0, 0, 0, 30)
+contentContainer.BackgroundTransparency = 1
+contentContainer.Parent = frame
+
+-- Create Page 1 Container
+local page1 = Instance.new("Frame")
+page1.Size = UDim2.new(1, 0, 1, 0)
+page1.Position = UDim2.new(0, 0, 0, 0)
+page1.BackgroundTransparency = 1
+page1.Visible = true
+page1.Parent = contentContainer
+
+-- Create Page 2 Container
+local page2 = Instance.new("Frame")
+page2.Size = UDim2.new(1, 0, 1, 0)
+page2.Position = UDim2.new(0, 0, 0, 0)
+page2.BackgroundTransparency = 1
+page2.Visible = false
+page2.Parent = contentContainer
+
+-- Create Page 3 Container
+local page3 = Instance.new("Frame")
+page3.Size = UDim2.new(1, 0, 1, 0)
+page3.Position = UDim2.new(0, 0, 0, 0)
+page3.BackgroundTransparency = 1
+page3.Visible = false
+page3.Parent = contentContainer
+
+-- [PAGE 1 CODE - Same as before, keeping it compact]
+-- ========== PAGE 1 - Pickup Items & Animations ==========
+
+-- Create a container for buttons on page 1
+local buttonsContainer1 = Instance.new("Frame")
+buttonsContainer1.Size = UDim2.new(1, 0, 1, 0)
+buttonsContainer1.Position = UDim2.new(0, 0, 0, 0)
+buttonsContainer1.BackgroundTransparency = 1
+buttonsContainer1.Parent = page1
+
+-- Create Left Panel
+local leftPanel = Instance.new("Frame")
+leftPanel.Size = UDim2.new(0, 210, 1, 0)
+leftPanel.Position = UDim2.new(0, 5, 0, 0)
+leftPanel.BackgroundTransparency = 1
+leftPanel.Parent = buttonsContainer1
+
+-- Create Right Panel
+local rightPanel = Instance.new("Frame")
+rightPanel.Size = UDim2.new(0, 210, 1, 0)
+rightPanel.Position = UDim2.new(1, -215, 0, 0)
+rightPanel.BackgroundTransparency = 1
+rightPanel.Parent = buttonsContainer1
+
+-- Dropdown label
+local dropdownLabel = Instance.new("TextLabel")
+dropdownLabel.Size = UDim2.new(1, 0, 0, 20)
+dropdownLabel.Position = UDim2.new(0, 0, 0, 5)
+dropdownLabel.Text = "Select Item Type:"
+dropdownLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+dropdownLabel.BackgroundTransparency = 1
+dropdownLabel.Font = Enum.Font.GothamBold
+dropdownLabel.TextSize = 11
+dropdownLabel.Parent = leftPanel
+
+-- Dropdown button
+local dropdownButton = Instance.new("TextButton")
+dropdownButton.Size = UDim2.new(1, 0, 0, 30)
+dropdownButton.Position = UDim2.new(0, 0, 0, 25)
+dropdownButton.Text = "Beak ▼"
+dropdownButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+dropdownButton.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+dropdownButton.BorderSizePixel = 0
+dropdownButton.Font = Enum.Font.Gotham
+dropdownButton.TextSize = 12
+dropdownButton.Parent = leftPanel
+
+local dropdownCorner = Instance.new("UICorner")
+dropdownCorner.CornerRadius = UDim.new(0, 4)
+dropdownCorner.Parent = dropdownButton
+
+-- Dropdown frame
+local dropdownFrame = Instance.new("Frame")
+dropdownFrame.Size = UDim2.new(1, 0, 0, 90)
+dropdownFrame.Position = UDim2.new(0, 0, 0, 55)
+dropdownFrame.BackgroundColor3 = Color3.fromRGB(45, 45, 45)
+dropdownFrame.BackgroundTransparency = 0.1
+dropdownFrame.BorderSizePixel = 0
+dropdownFrame.Visible = false
+dropdownFrame.Parent = leftPanel
+dropdownFrame.ZIndex = 2
+
+local dropdownFrameCorner = Instance.new("UICorner")
+dropdownFrameCorner.CornerRadius = UDim.new(0, 4)
+dropdownFrameCorner.Parent = dropdownFrame
+
+-- Dropdown options
+local options = {"Beak", "Foot", "Back"}
+local dropdownButtons = {}
+local selectedItemType = "Beak"
+
+for i, option in ipairs(options) do
+	local optionButton = Instance.new("TextButton")
+	optionButton.Size = UDim2.new(1, 0, 0, 30)
+	optionButton.Position = UDim2.new(0, 0, 0, (i-1) * 30)
+	optionButton.Text = option
+	optionButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+	optionButton.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+	optionButton.BackgroundTransparency = 0
+	optionButton.BorderSizePixel = 0
+	optionButton.Font = Enum.Font.Gotham
+	optionButton.TextSize = 12
+	optionButton.Parent = dropdownFrame
+	optionButton.ZIndex = 3
+	
+	local optionCorner = Instance.new("UICorner")
+	optionCorner.CornerRadius = UDim.new(0, 4)
+	optionCorner.Parent = optionButton
+	
+	dropdownButtons[option] = optionButton
+	
+	optionButton.MouseButton1Click:Connect(function()
+		selectedItemType = option
+		dropdownButton.Text = option .. " ▼"
+		dropdownFrame.Visible = false
+		
+		for _, btn in pairs(dropdownButtons) do
+			btn.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+		end
+		optionButton.BackgroundColor3 = Color3.fromRGB(0, 120, 215)
+		updateButtonTexts()
+	end)
+	
+	optionButton.MouseEnter:Connect(function()
+		if selectedItemType ~= option then
+			optionButton.BackgroundColor3 = Color3.fromRGB(80, 80, 80)
+		end
+	end)
+	
+	optionButton.MouseLeave:Connect(function()
+		if selectedItemType ~= option then
+			optionButton.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+		end
+	end)
+end
+
+dropdownButtons["Beak"].BackgroundColor3 = Color3.fromRGB(0, 120, 215)
+
+dropdownButton.MouseButton1Click:Connect(function()
+	dropdownFrame.Visible = not dropdownFrame.Visible
+end)
+
+-- Pickup Buttons
+local pickupY = 70
+local pickupButtons = {}
+
+local pickupItems = {
+	{"Brown0Rabbit", "Brown Rabbit"},
+	{"Blue0Egg", "Blue Egg"},
+	{"White0Rabbit", "White Rabbit"},
+	{"Yellow0Egg", "Yellow Egg"}
+}
+
+for i, item in ipairs(pickupItems) do
+	local button = Instance.new("TextButton")
+	button.Size = UDim2.new(1, 0, 0, 35)
+	button.Position = UDim2.new(0, 0, 0, pickupY + (i-1) * 40)
+	button.Text = "Pickup " .. item[2] .. " (" .. selectedItemType .. ")"
+	button.TextColor3 = Color3.fromRGB(255, 255, 255)
+	button.BackgroundColor3 = Color3.fromRGB(0, 120, 215)
+	button.BorderSizePixel = 0
+	button.Font = Enum.Font.GothamBold
+	button.TextSize = 11
+	button.Parent = leftPanel
+	
+	local buttonCorner = Instance.new("UICorner")
+	buttonCorner.CornerRadius = UDim.new(0, 4)
+	buttonCorner.Parent = button
+	
+	button.MouseButton1Click:Connect(function()
+		local args = {item[1], selectedItemType}
+		local replicatedStorage = game:GetService("ReplicatedStorage")
+		local pickup = replicatedStorage:WaitForChild("Pickup")
+		local pickUpItem = pickup:WaitForChild("PickUpItem")
+		pickUpItem:FireServer(unpack(args))
+		
+		button.BackgroundColor3 = Color3.fromRGB(0, 100, 180)
+		task.wait(0.1)
+		button.BackgroundColor3 = Color3.fromRGB(0, 120, 215)
+	end)
+	
+	button.MouseEnter:Connect(function()
+		button.BackgroundColor3 = Color3.fromRGB(0, 140, 235)
+	end)
+	button.MouseLeave:Connect(function()
+		button.BackgroundColor3 = Color3.fromRGB(0, 120, 215)
+	end)
+	
+	pickupButtons[item[1]] = button
+end
+
+-- Create Nest Button
+local createNestButton = Instance.new("TextButton")
+createNestButton.Size = UDim2.new(1, 0, 0, 35)
+createNestButton.Position = UDim2.new(0, 0, 0, 230)
+createNestButton.Text = "Create Nest"
+createNestButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+createNestButton.BackgroundColor3 = Color3.fromRGB(100, 150, 50)
+createNestButton.BorderSizePixel = 0
+createNestButton.Font = Enum.Font.GothamBold
+createNestButton.TextSize = 11
+createNestButton.Parent = leftPanel
+
+local createNestCorner = Instance.new("UICorner")
+createNestCorner.CornerRadius = UDim.new(0, 4)
+createNestCorner.Parent = createNestButton
+
+createNestButton.MouseButton1Click:Connect(function()
+	local args = {"Dirt"}
+	local replicatedStorage = game:GetService("ReplicatedStorage")
+	local hatchGrow = replicatedStorage:WaitForChild("HatchGrow")
+	local createNestRemote = hatchGrow:WaitForChild("CreateNest")
+	createNestRemote:FireServer(unpack(args))
+	
+	createNestButton.BackgroundColor3 = Color3.fromRGB(70, 120, 30)
+	task.wait(0.1)
+	createNestButton.BackgroundColor3 = Color3.fromRGB(100, 150, 50)
+end)
+
+createNestButton.MouseEnter:Connect(function()
+	createNestButton.BackgroundColor3 = Color3.fromRGB(120, 170, 60)
+end)
+createNestButton.MouseLeave:Connect(function()
+	createNestButton.BackgroundColor3 = Color3.fromRGB(100, 150, 50)
+end)
+
+-- Open Mouth Section
+local openMouthLabel = Instance.new("TextLabel")
+openMouthLabel.Size = UDim2.new(1, 0, 0, 20)
+openMouthLabel.Position = UDim2.new(0, 0, 0, 5)
+openMouthLabel.Text = "Open Mouth Value:"
+openMouthLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+openMouthLabel.BackgroundTransparency = 1
+openMouthLabel.Font = Enum.Font.GothamBold
+openMouthLabel.TextSize = 11
+openMouthLabel.Parent = rightPanel
+
+local openMouthBox = Instance.new("TextBox")
+openMouthBox.Size = UDim2.new(0, 100, 0, 30)
+openMouthBox.Position = UDim2.new(0, 0, 0, 28)
+openMouthBox.PlaceholderText = "Value (1)"
+openMouthBox.Text = "1"
+openMouthBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+openMouthBox.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+openMouthBox.BorderSizePixel = 0
+openMouthBox.Font = Enum.Font.Gotham
+openMouthBox.TextSize = 12
+openMouthBox.Parent = rightPanel
+
+local openMouthBoxCorner = Instance.new("UICorner")
+openMouthBoxCorner.CornerRadius = UDim.new(0, 4)
+openMouthBoxCorner.Parent = openMouthBox
+
+local openMouthButton = Instance.new("TextButton")
+openMouthButton.Size = UDim2.new(0, 100, 0, 30)
+openMouthButton.Position = UDim2.new(1, -100, 0, 28)
+openMouthButton.Text = "Open Mouth"
+openMouthButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+openMouthButton.BackgroundColor3 = Color3.fromRGB(150, 100, 200)
+openMouthButton.BorderSizePixel = 0
+openMouthButton.Font = Enum.Font.GothamBold
+openMouthButton.TextSize = 11
+openMouthButton.Parent = rightPanel
+
+local openMouthButtonCorner = Instance.new("UICorner")
+openMouthButtonCorner.CornerRadius = UDim.new(0, 4)
+openMouthButtonCorner.Parent = openMouthButton
+
+-- Rainbow Recolor Section
+local rainbowLabel = Instance.new("TextLabel")
+rainbowLabel.Size = UDim2.new(1, 0, 0, 20)
+rainbowLabel.Position = UDim2.new(0, 0, 0, 68)
+rainbowLabel.Text = "Rainbow Recolor Delays (seconds):"
+rainbowLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+rainbowLabel.BackgroundTransparency = 1
+rainbowLabel.Font = Enum.Font.GothamBold
+rainbowLabel.TextSize = 11
+rainbowLabel.Parent = rightPanel
+
+-- Delay inputs
+local delayLabels = {"Delay 1:", "Delay 2:", "Delay 3:", "Delay 4:", "Delay 5:", "Delay 6:"}
+local defaultDelays = {"1", "0.1", "0.2", "0.3", "0.4", "0.5"}
+local delayBoxes = {}
+
+for i = 1, 6 do
+	local delayLabel = Instance.new("TextLabel")
+	delayLabel.Size = UDim2.new(0, 60, 0, 25)
+	delayLabel.Position = UDim2.new(0, 0, 0, 93 + (i-1) * 30)
+	delayLabel.Text = delayLabels[i]
+	delayLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
+	delayLabel.BackgroundTransparency = 1
+	delayLabel.Font = Enum.Font.Gotham
+	delayLabel.TextSize = 10
+	delayLabel.TextXAlignment = Enum.TextXAlignment.Left
+	delayLabel.Parent = rightPanel
+	
+	local delayBox = Instance.new("TextBox")
+	delayBox.Size = UDim2.new(0, 80, 0, 25)
+	delayBox.Position = UDim2.new(0, 65, 0, 93 + (i-1) * 30)
+	delayBox.PlaceholderText = "Seconds"
+	delayBox.Text = defaultDelays[i]
+	delayBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+	delayBox.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+	delayBox.BorderSizePixel = 0
+	delayBox.Font = Enum.Font.Gotham
+	delayBox.TextSize = 11
+	delayBox.Parent = rightPanel
+	
+	local delayBoxCorner = Instance.new("UICorner")
+	delayBoxCorner.CornerRadius = UDim.new(0, 4)
+	delayBoxCorner.Parent = delayBox
+	
+	delayBoxes[i] = delayBox
+end
+
+-- Rainbow Recolor Button
+local rainbowButton = Instance.new("TextButton")
+rainbowButton.Size = UDim2.new(1, 0, 0, 40)
+rainbowButton.Position = UDim2.new(0, 0, 0, 278)
+rainbowButton.Text = "Start Rainbow Recolor"
+rainbowButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+rainbowButton.BackgroundColor3 = Color3.fromRGB(200, 100, 200)
+rainbowButton.BorderSizePixel = 0
+rainbowButton.Font = Enum.Font.GothamBold
+rainbowButton.TextSize = 11
+rainbowButton.Parent = rightPanel
+
+local rainbowButtonCorner = Instance.new("UICorner")
+rainbowButtonCorner.CornerRadius = UDim.new(0, 4)
+rainbowButtonCorner.Parent = rainbowButton
+
+-- Status text
+local rainbowStatus = Instance.new("TextLabel")
+rainbowStatus.Size = UDim2.new(1, 0, 0, 20)
+rainbowStatus.Position = UDim2.new(0, 0, 0, 323)
+rainbowStatus.Text = "Rainbow: OFF"
+rainbowStatus.TextColor3 = Color3.fromRGB(200, 200, 200)
+rainbowStatus.BackgroundTransparency = 1
+rainbowStatus.Font = Enum.Font.Gotham
+rainbowStatus.TextSize = 10
+rainbowStatus.TextXAlignment = Enum.TextXAlignment.Center
+rainbowStatus.Parent = rightPanel
+
+-- Open Mouth Function
+openMouthButton.MouseButton1Click:Connect(function()
+	local args = {
+		game:GetService("Players").LocalPlayer.Character,
+		true,
+		tonumber(openMouthBox.Text) or 1
+	}
+	local replicatedStorage = game:GetService("ReplicatedStorage")
+	local animations = replicatedStorage:WaitForChild("Animations")
+	local openMouthRemote = animations:WaitForChild("OpenMouth")
+	openMouthRemote:FireServer(unpack(args))
+	
+	openMouthButton.BackgroundColor3 = Color3.fromRGB(120, 70, 170)
+	task.wait(0.1)
+	openMouthButton.BackgroundColor3 = Color3.fromRGB(150, 100, 200)
+end)
+
+openMouthButton.MouseEnter:Connect(function()
+	openMouthButton.BackgroundColor3 = Color3.fromRGB(170, 120, 220)
+end)
+openMouthButton.MouseLeave:Connect(function()
+	openMouthButton.BackgroundColor3 = Color3.fromRGB(150, 100, 200)
+end)
+
+-- Rainbow variables
+local rainbowRunning = false
+local rainbowConnection = nil
+
+-- Colors for rainbow sequence
+local rainbowColors = {
+	Color3.new(1, 0, 0),
+	Color3.new(1, 0.6666666865348816, 0),
+	Color3.new(1, 1, 0),
+	Color3.new(0.3333333432674408, 1, 0),
+	Color3.new(0.3333333432674408, 1, 1),
+	Color3.new(0.3333333432674408, 0.3333333432674408, 1)
+}
+
+local function getDelays()
+	local delays = {}
+	for i = 1, 6 do
+		local delay = tonumber(delayBoxes[i].Text)
+		if delay and delay >= 0 then
+			delays[i] = delay
+		else
+			delays[i] = tonumber(defaultDelays[i]) or 1
+		end
+	end
+	return delays
+end
+
+local function startRainbow()
+	rainbowRunning = true
+	rainbowStatus.Text = "Rainbow: RUNNING"
+	rainbowStatus.TextColor3 = Color3.fromRGB(0, 255, 0)
+	rainbowButton.Text = "Stop Rainbow Recolor"
+	rainbowButton.BackgroundColor3 = Color3.fromRGB(150, 50, 150)
+	
+	rainbowConnection = game:GetService("RunService").Stepped:Connect(function()
+		if rainbowRunning then
+			local delays = getDelays()
+			local replicatedStorage = game:GetService("ReplicatedStorage")
+			local rpNameEvents = replicatedStorage:WaitForChild("RPNameEvents")
+			local recolorRemote = rpNameEvents:WaitForChild("Recolor")
+			
+			task.spawn(function()
+				if not rainbowRunning then return end
+				local args = {rainbowColors[1]}
+				recolorRemote:FireServer(unpack(args))
+				task.wait(delays[1])
+				
+				if not rainbowRunning then return end
+				local args2 = {rainbowColors[2]}
+				recolorRemote:FireServer(unpack(args2))
+				task.wait(delays[2])
+				
+				if not rainbowRunning then return end
+				local args3 = {rainbowColors[3]}
+				recolorRemote:FireServer(unpack(args3))
+				task.wait(delays[3])
+				
+				if not rainbowRunning then return end
+				local args4 = {rainbowColors[4]}
+				recolorRemote:FireServer(unpack(args4))
+				task.wait(delays[4])
+				
+				if not rainbowRunning then return end
+				local args5 = {rainbowColors[5]}
+				recolorRemote:FireServer(unpack(args5))
+				task.wait(delays[5])
+				
+				if not rainbowRunning then return end
+				local args6 = {rainbowColors[6]}
+				recolorRemote:FireServer(unpack(args6))
+				task.wait(delays[6])
+			end)
+		end
+	end)
+end
+
+local function stopRainbow()
+	rainbowRunning = false
+	if rainbowConnection then
+		rainbowConnection:Disconnect()
+		rainbowConnection = nil
+	end
+	rainbowStatus.Text = "Rainbow: OFF"
+	rainbowStatus.TextColor3 = Color3.fromRGB(200, 200, 200)
+	rainbowButton.Text = "Start Rainbow Recolor"
+	rainbowButton.BackgroundColor3 = Color3.fromRGB(200, 100, 200)
+end
+
+rainbowButton.MouseButton1Click:Connect(function()
+	if rainbowRunning then
+		stopRainbow()
+	else
+		startRainbow()
+	end
+end)
+
+rainbowButton.MouseEnter:Connect(function()
+	if rainbowRunning then
+		rainbowButton.BackgroundColor3 = Color3.fromRGB(180, 70, 180)
+	else
+		rainbowButton.BackgroundColor3 = Color3.fromRGB(220, 120, 220)
+	end
+end)
+
+rainbowButton.MouseLeave:Connect(function()
+	if rainbowRunning then
+		rainbowButton.BackgroundColor3 = Color3.fromRGB(150, 50, 150)
+	else
+		rainbowButton.BackgroundColor3 = Color3.fromRGB(200, 100, 200)
+	end
+end)
+
+-- ========== PAGE 2 - Morphing & Scale ==========
+
+-- Create a container for page 2
+local buttonsContainer2 = Instance.new("Frame")
+buttonsContainer2.Size = UDim2.new(1, 0, 1, 0)
+buttonsContainer2.Position = UDim2.new(0, 0, 0, 0)
+buttonsContainer2.BackgroundTransparency = 1
+buttonsContainer2.Parent = page2
+
+-- Morphing Particle Section
+local morphingLabel = Instance.new("TextLabel")
+morphingLabel.Size = UDim2.new(1, 0, 0, 25)
+morphingLabel.Position = UDim2.new(0, 0, 0, 20)
+morphingLabel.Text = "Morphing Particle"
+morphingLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+morphingLabel.BackgroundTransparency = 1
+morphingLabel.Font = Enum.Font.GothamBold
+morphingLabel.TextSize = 14
+morphingLabel.TextXAlignment = Enum.TextXAlignment.Center
+morphingLabel.Parent = buttonsContainer2
+
+local morphingDelayLabel = Instance.new("TextLabel")
+morphingDelayLabel.Size = UDim2.new(0, 150, 0, 20)
+morphingDelayLabel.Position = UDim2.new(0.5, -150, 0, 55)
+morphingDelayLabel.Text = "Delay between particles (seconds):"
+morphingDelayLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
+morphingDelayLabel.BackgroundTransparency = 1
+morphingDelayLabel.Font = Enum.Font.Gotham
+morphingDelayLabel.TextSize = 10
+morphingDelayLabel.Parent = buttonsContainer2
+
+local morphingDelayBox = Instance.new("TextBox")
+morphingDelayBox.Size = UDim2.new(0, 100, 0, 30)
+morphingDelayBox.Position = UDim2.new(0.5, -50, 0, 80)
+morphingDelayBox.PlaceholderText = "Delay (seconds)"
+morphingDelayBox.Text = "0.1"
+morphingDelayBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+morphingDelayBox.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+morphingDelayBox.BorderSizePixel = 0
+morphingDelayBox.Font = Enum.Font.Gotham
+morphingDelayBox.TextSize = 12
+morphingDelayBox.Parent = buttonsContainer2
+
+local morphingDelayCorner = Instance.new("UICorner")
+morphingDelayCorner.CornerRadius = UDim.new(0, 4)
+morphingDelayCorner.Parent = morphingDelayBox
+
+local morphingButton = Instance.new("TextButton")
+morphingButton.Size = UDim2.new(0, 200, 0, 40)
+morphingButton.Position = UDim2.new(0.5, -100, 0, 120)
+morphingButton.Text = "Start Morphing Particle"
+morphingButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+morphingButton.BackgroundColor3 = Color3.fromRGB(100, 150, 200)
+morphingButton.BorderSizePixel = 0
+morphingButton.Font = Enum.Font.GothamBold
+morphingButton.TextSize = 12
+morphingButton.Parent = buttonsContainer2
+
+local morphingButtonCorner = Instance.new("UICorner")
+morphingButtonCorner.CornerRadius = UDim.new(0, 4)
+morphingButtonCorner.Parent = morphingButton
+
+local morphingStatus = Instance.new("TextLabel")
+morphingStatus.Size = UDim2.new(1, 0, 0, 20)
+morphingStatus.Position = UDim2.new(0, 0, 0, 170)
+morphingStatus.Text = "Morphing: OFF"
+morphingStatus.TextColor3 = Color3.fromRGB(200, 200, 200)
+morphingStatus.BackgroundTransparency = 1
+morphingStatus.Font = Enum.Font.Gotham
+morphingStatus.TextSize = 10
+morphingStatus.TextXAlignment = Enum.TextXAlignment.Center
+morphingStatus.Parent = buttonsContainer2
+
+-- Scale Section
+local scaleLabel = Instance.new("TextLabel")
+scaleLabel.Size = UDim2.new(1, 0, 0, 25)
+scaleLabel.Position = UDim2.new(0, 0, 0, 210)
+scaleLabel.Text = "Scale Character"
+scaleLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+scaleLabel.BackgroundTransparency = 1
+scaleLabel.Font = Enum.Font.GothamBold
+scaleLabel.TextSize = 14
+scaleLabel.TextXAlignment = Enum.TextXAlignment.Center
+scaleLabel.Parent = buttonsContainer2
+
+local scaleValueLabel = Instance.new("TextLabel")
+scaleValueLabel.Size = UDim2.new(0, 150, 0, 20)
+scaleValueLabel.Position = UDim2.new(0.5, -150, 0, 245)
+scaleValueLabel.Text = "Scale Value:"
+scaleValueLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
+scaleValueLabel.BackgroundTransparency = 1
+scaleValueLabel.Font = Enum.Font.Gotham
+scaleValueLabel.TextSize = 10
+scaleValueLabel.Parent = buttonsContainer2
+
+local scaleBox = Instance.new("TextBox")
+scaleBox.Size = UDim2.new(0, 100, 0, 30)
+scaleBox.Position = UDim2.new(0.5, -50, 0, 270)
+scaleBox.PlaceholderText = "Scale (2)"
+scaleBox.Text = "2"
+scaleBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+scaleBox.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+scaleBox.BorderSizePixel = 0
+scaleBox.Font = Enum.Font.Gotham
+scaleBox.TextSize = 12
+scaleBox.Parent = buttonsContainer2
+
+local scaleCorner = Instance.new("UICorner")
+scaleCorner.CornerRadius = UDim.new(0, 4)
+scaleCorner.Parent = scaleBox
+
+local scaleButton = Instance.new("TextButton")
+scaleButton.Size = UDim2.new(0, 200, 0, 40)
+scaleButton.Position = UDim2.new(0.5, -100, 0, 310)
+scaleButton.Text = "Apply Scale"
+scaleButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+scaleButton.BackgroundColor3 = Color3.fromRGB(150, 100, 100)
+scaleButton.BorderSizePixel = 0
+scaleButton.Font = Enum.Font.GothamBold
+scaleButton.TextSize = 12
+scaleButton.Parent = buttonsContainer2
+
+local scaleButtonCorner = Instance.new("UICorner")
+scaleButtonCorner.CornerRadius = UDim.new(0, 4)
+scaleButtonCorner.Parent = scaleButton
+
+-- Morphing Particle variables
+local morphingRunning = false
+local morphingConnection = nil
+
+-- Morphing function
+local function startMorphing()
+	morphingRunning = true
+	morphingStatus.Text = "Morphing: RUNNING"
+	morphingStatus.TextColor3 = Color3.fromRGB(0, 255, 0)
+	morphingButton.Text = "Stop Morphing Particle"
+	morphingButton.BackgroundColor3 = Color3.fromRGB(70, 120, 170)
+	
+	local delay = tonumber(morphingDelayBox.Text) or 0.1
+	
+	morphingConnection = game:GetService("RunService").Stepped:Connect(function()
+		if morphingRunning then
+			local replicatedStorage = game:GetService("ReplicatedStorage")
+			local morphingParticle = replicatedStorage:WaitForChild("MorphingParticle")
+			
+			task.spawn(function()
+				while morphingRunning do
+					local args = {"Hatching"}
+					morphingParticle:FireServer(unpack(args))
+					task.wait(delay)
+				end
+			end)
+		end
+	end)
+end
+
+local function stopMorphing()
+	morphingRunning = false
+	if morphingConnection then
+		morphingConnection:Disconnect()
+		morphingConnection = nil
+	end
+	morphingStatus.Text = "Morphing: OFF"
+	morphingStatus.TextColor3 = Color3.fromRGB(200, 200, 200)
+	morphingButton.Text = "Start Morphing Particle"
+	morphingButton.BackgroundColor3 = Color3.fromRGB(100, 150, 200)
+end
+
+morphingButton.MouseButton1Click:Connect(function()
+	if morphingRunning then
+		stopMorphing()
+	else
+		startMorphing()
+	end
+end)
+
+morphingButton.MouseEnter:Connect(function()
+	if morphingRunning then
+		morphingButton.BackgroundColor3 = Color3.fromRGB(90, 140, 190)
+	else
+		morphingButton.BackgroundColor3 = Color3.fromRGB(120, 170, 220)
+	end
+end)
+
+morphingButton.MouseLeave:Connect(function()
+	if morphingRunning then
+		morphingButton.BackgroundColor3 = Color3.fromRGB(70, 120, 170)
+	else
+		morphingButton.BackgroundColor3 = Color3.fromRGB(100, 150, 200)
+	end
+end)
+
+-- Scale function
+scaleButton.MouseButton1Click:Connect(function()
+	local scaleValue = tonumber(scaleBox.Text) or 2
+	local args = {
+		"Scale",
+		game:GetService("Players").LocalPlayer.Character,
+		scaleValue
+	}
+	local replicatedStorage = game:GetService("ReplicatedStorage")
+	local recolor = replicatedStorage:WaitForChild("Recolor")
+	local serverCopy = recolor:WaitForChild("ServerCopy")
+	serverCopy:FireServer(unpack(args))
+	
+	scaleButton.BackgroundColor3 = Color3.fromRGB(120, 70, 70)
+	task.wait(0.1)
+	scaleButton.BackgroundColor3 = Color3.fromRGB(150, 100, 100)
+end)
+
+scaleButton.MouseEnter:Connect(function()
+	scaleButton.BackgroundColor3 = Color3.fromRGB(170, 120, 120)
+end)
+scaleButton.MouseLeave:Connect(function()
+	scaleButton.BackgroundColor3 = Color3.fromRGB(150, 100, 100)
+end)
+
+-- ========== PAGE 3 - Particle Effects ==========
+
+-- Create a container for page 3
+local buttonsContainer3 = Instance.new("Frame")
+buttonsContainer3.Size = UDim2.new(1, 0, 1, 0)
+buttonsContainer3.Position = UDim2.new(0, 0, 0, 0)
+buttonsContainer3.BackgroundTransparency = 1
+buttonsContainer3.Parent = page3
+
+-- Title
+local particleTitle = Instance.new("TextLabel")
+particleTitle.Size = UDim2.new(1, 0, 0, 30)
+particleTitle.Position = UDim2.new(0, 0, 0, 20)
+particleTitle.Text = "Particle Effects (Toggleable Loops)"
+particleTitle.TextColor3 = Color3.fromRGB(255, 255, 255)
+particleTitle.BackgroundTransparency = 1
+particleTitle.Font = Enum.Font.GothamBold
+particleTitle.TextSize = 14
+particleTitle.TextXAlignment = Enum.TextXAlignment.Center
+particleTitle.Parent = buttonsContainer3
+
+-- Splash Particle
+local splashButton = Instance.new("TextButton")
+splashButton.Size = UDim2.new(0, 200, 0, 45)
+splashButton.Position = UDim2.new(0.5, -100, 0, 70)
+splashButton.Text = "Start Splash Particle"
+splashButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+splashButton.BackgroundColor3 = Color3.fromRGB(80, 150, 200)
+splashButton.BorderSizePixel = 0
+splashButton.Font = Enum.Font.GothamBold
+splashButton.TextSize = 12
+splashButton.Parent = buttonsContainer3
+
+local splashButtonCorner = Instance.new("UICorner")
+splashButtonCorner.CornerRadius = UDim.new(0, 4)
+splashButtonCorner.Parent = splashButton
+
+local splashStatus = Instance.new("TextLabel")
+splashStatus.Size = UDim2.new(0, 200, 0, 20)
+splashStatus.Position = UDim2.new(0.5, -100, 0, 120)
+splashStatus.Text = "Splash: OFF"
+splashStatus.TextColor3 = Color3.fromRGB(200, 200, 200)
+splashStatus.BackgroundTransparency = 1
+splashStatus.Font = Enum.Font.Gotham
+splashStatus.TextSize = 10
+splashStatus.TextXAlignment = Enum.TextXAlignment.Center
+splashStatus.Parent = buttonsContainer3
+
+-- Dive Particle
+local diveButton = Instance.new("TextButton")
+diveButton.Size = UDim2.new(0, 200, 0, 45)
+diveButton.Position = UDim2.new(0.5, -100, 0, 155)
+diveButton.Text = "Start Dive Particle"
+diveButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+diveButton.BackgroundColor3 = Color3.fromRGB(80, 150, 200)
+diveButton.BorderSizePixel = 0
+diveButton.Font = Enum.Font.GothamBold
+diveButton.TextSize = 12
+diveButton.Parent = buttonsContainer3
+
+local diveButtonCorner = Instance.new("UICorner")
+diveButtonCorner.CornerRadius = UDim.new(0, 4)
+diveButtonCorner.Parent = diveButton
+
+local diveStatus = Instance.new("TextLabel")
+diveStatus.Size = UDim2.new(0, 200, 0, 20)
+diveStatus.Position = UDim2.new(0.5, -100, 0, 205)
+diveStatus.Text = "Dive: OFF"
+diveStatus.TextColor3 = Color3.fromRGB(200, 200, 200)
+diveStatus.BackgroundTransparency = 1
+diveStatus.Font = Enum.Font.Gotham
+diveStatus.TextSize = 10
+diveStatus.TextXAlignment = Enum.TextXAlignment.Center
+diveStatus.Parent = buttonsContainer3
+
+-- Dust Particle
+local dustButton = Instance.new("TextButton")
+dustButton.Size = UDim2.new(0, 200, 0, 45)
+dustButton.Position = UDim2.new(0.5, -100, 0, 240)
+dustButton.Text = "Start Dust Particle"
+dustButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+dustButton.BackgroundColor3 = Color3.fromRGB(80, 150, 200)
+dustButton.BorderSizePixel = 0
+dustButton.Font = Enum.Font.GothamBold
+dustButton.TextSize = 12
+dustButton.Parent = buttonsContainer3
+
+local dustButtonCorner = Instance.new("UICorner")
+dustButtonCorner.CornerRadius = UDim.new(0, 4)
+dustButtonCorner.Parent = dustButton
+
+local dustStatus = Instance.new("TextLabel")
+dustStatus.Size = UDim2.new(0, 200, 0, 20)
+dustStatus.Position = UDim2.new(0.5, -100, 0, 290)
+dustStatus.Text = "Dust: OFF"
+dustStatus.TextColor3 = Color3.fromRGB(200, 200, 200)
+dustStatus.BackgroundTransparency = 1
+dustStatus.Font = Enum.Font.Gotham
+dustStatus.TextSize = 10
+dustStatus.TextXAlignment = Enum.TextXAlignment.Center
+dustStatus.Parent = buttonsContainer3
+
+-- Particle delay input
+local particleDelayLabel = Instance.new("TextLabel")
+particleDelayLabel.Size = UDim2.new(0, 150, 0, 20)
+particleDelayLabel.Position = UDim2.new(0.5, -150, 0, 325)
+particleDelayLabel.Text = "Loop Delay (seconds):"
+particleDelayLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
+particleDelayLabel.BackgroundTransparency = 1
+particleDelayLabel.Font = Enum.Font.Gotham
+particleDelayLabel.TextSize = 10
+particleDelayLabel.Parent = buttonsContainer3
+
+local particleDelayBox = Instance.new("TextBox")
+particleDelayBox.Size = UDim2.new(0, 100, 0, 30)
+particleDelayBox.Position = UDim2.new(0.5, -50, 0, 350)
+particleDelayBox.PlaceholderText = "Delay (seconds)"
+particleDelayBox.Text = "0.5"
+particleDelayBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+particleDelayBox.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+particleDelayBox.BorderSizePixel = 0
+particleDelayBox.Font = Enum.Font.Gotham
+particleDelayBox.TextSize = 12
+particleDelayBox.Parent = buttonsContainer3
+
+local particleDelayCorner = Instance.new("UICorner")
+particleDelayCorner.CornerRadius = UDim.new(0, 4)
+particleDelayCorner.Parent = particleDelayBox
+
+-- Particle variables
+local splashRunning = false
+local diveRunning = false
+local dustRunning = false
+local splashConnection = nil
+local diveConnection = nil
+local dustConnection = nil
+
+-- Splash Particle function
+local function startSplash()
+	splashRunning = true
+	splashStatus.Text = "Splash: RUNNING"
+	splashStatus.TextColor3 = Color3.fromRGB(0, 255, 0)
+	splashButton.Text = "Stop Splash Particle"
+	splashButton.BackgroundColor3 = Color3.fromRGB(60, 120, 170)
+	
+	local delay = tonumber(particleDelayBox.Text) or 0.5
+	
+	splashConnection = game:GetService("RunService").Stepped:Connect(function()
+		if splashRunning then
+			local replicatedStorage = game:GetService("ReplicatedStorage")
+			local animations = replicatedStorage:WaitForChild("Animations")
+			local particleEvent = animations:WaitForChild("ParticleEvent")
+			
+			task.spawn(function()
+				while splashRunning do
+					local args = {"SplashParticle", true}
+					particleEvent:FireServer(unpack(args))
+					task.wait(delay)
+				end
+			end)
+		end
+	end)
+end
+
+local function stopSplash()
+	splashRunning = false
+	if splashConnection then
+		splashConnection:Disconnect()
+		splashConnection = nil
+	end
+	splashStatus.Text = "Splash: OFF"
+	splashStatus.TextColor3 = Color3.fromRGB(200, 200, 200)
+	splashButton.Text = "Start Splash Particle"
+	splashButton.BackgroundColor3 = Color3.fromRGB(80, 150, 200)
+end
+
+-- Dive Particle function
+local function startDive()
+	diveRunning = true
+	diveStatus.Text = "Dive: RUNNING"
+	diveStatus.TextColor3 = Color3.fromRGB(0, 255, 0)
+	diveButton.Text = "Stop Dive Particle"
+	diveButton.BackgroundColor3 = Color3.fromRGB(60, 120, 170)
+	
+	local delay = tonumber(particleDelayBox.Text) or 0.5
+	
+	diveConnection = game:GetService("RunService").Stepped:Connect(function()
+		if diveRunning then
+			local replicatedStorage = game:GetService("ReplicatedStorage")
+			local animations = replicatedStorage:WaitForChild("Animations")
+			local particleEvent = animations:WaitForChild("ParticleEvent")
+			
+			task.spawn(function()
+				while diveRunning do
+					local args = {"DiveParticle", true}
+					particleEvent:FireServer(unpack(args))
+					task.wait(delay)
+				end
+			end)
+		end
+	end)
+end
+
+local function stopDive()
+	diveRunning = false
+	if diveConnection then
+		diveConnection:Disconnect()
+		diveConnection = nil
+	end
+	diveStatus.Text = "Dive: OFF"
+	diveStatus.TextColor3 = Color3.fromRGB(200, 200, 200)
+	diveButton.Text = "Start Dive Particle"
+	diveButton.BackgroundColor3 = Color3.fromRGB(80, 150, 200)
+end
+
+-- Dust Particle function
+local function startDust()
+	dustRunning = true
+	dustStatus.Text = "Dust: RUNNING"
+	dustStatus.TextColor3 = Color3.fromRGB(0, 255, 0)
+	dustButton.Text = "Stop Dust Particle"
+	dustButton.BackgroundColor3 = Color3.fromRGB(60, 120, 170)
+	
+	local delay = tonumber(particleDelayBox.Text) or 0.5
+	
+	dustConnection = game:GetService("RunService").Stepped:Connect(function()
+		if dustRunning then
+			local replicatedStorage = game:GetService("ReplicatedStorage")
+			local animations = replicatedStorage:WaitForChild("Animations")
+			local particleEvent = animations:WaitForChild("ParticleEvent")
+			
+			task.spawn(function()
+				while dustRunning do
+					local args = {
+						"DustParticle",
+						true,
+						{
+							Landing = true,
+							Color = Color3.new(0.7764706015586853, 0.7411764860153198, 0.7098039388656616)
+						}
+					}
+					particleEvent:FireServer(unpack(args))
+					task.wait(delay)
+				end
+			end)
+		end
+	end)
+end
+
+local function stopDust()
+	dustRunning = false
+	if dustConnection then
+		dustConnection:Disconnect()
+		dustConnection = nil
+	end
+	dustStatus.Text = "Dust: OFF"
+	dustStatus.TextColor3 = Color3.fromRGB(200, 200, 200)
+	dustButton.Text = "Start Dust Particle"
+	dustButton.BackgroundColor3 = Color3.fromRGB(80, 150, 200)
+end
+
+-- Button click events
+splashButton.MouseButton1Click:Connect(function()
+	if splashRunning then
+		stopSplash()
+	else
+		startSplash()
+	end
+end)
+
+diveButton.MouseButton1Click:Connect(function()
+	if diveRunning then
+		stopDive()
+	else
+		startDive()
+	end
+end)
+
+dustButton.MouseButton1Click:Connect(function()
+	if dustRunning then
+		stopDust()
+	else
+		startDust()
+	end
+end)
+
+-- Hover effects
+splashButton.MouseEnter:Connect(function()
+	if splashRunning then
+		splashButton.BackgroundColor3 = Color3.fromRGB(80, 140, 190)
+	else
+		splashButton.BackgroundColor3 = Color3.fromRGB(100, 170, 220)
+	end
+end)
+splashButton.MouseLeave:Connect(function()
+	if splashRunning then
+		splashButton.BackgroundColor3 = Color3.fromRGB(60, 120, 170)
+	else
+		splashButton.BackgroundColor3 = Color3.fromRGB(80, 150, 200)
+	end
+end)
+
+diveButton.MouseEnter:Connect(function()
+	if diveRunning then
+		diveButton.BackgroundColor3 = Color3.fromRGB(80, 140, 190)
+	else
+		diveButton.BackgroundColor3 = Color3.fromRGB(100, 170, 220)
+	end
+end)
+diveButton.MouseLeave:Connect(function()
+	if diveRunning then
+		diveButton.BackgroundColor3 = Color3.fromRGB(60, 120, 170)
+	else
+		diveButton.BackgroundColor3 = Color3.fromRGB(80, 150, 200)
+	end
+end)
+
+dustButton.MouseEnter:Connect(function()
+	if dustRunning then
+		dustButton.BackgroundColor3 = Color3.fromRGB(80, 140, 190)
+	else
+		dustButton.BackgroundColor3 = Color3.fromRGB(100, 170, 220)
+	end
+end)
+dustButton.MouseLeave:Connect(function()
+	if dustRunning then
+		dustButton.BackgroundColor3 = Color3.fromRGB(60, 120, 170)
+	else
+		dustButton.BackgroundColor3 = Color3.fromRGB(80, 150, 200)
+	end
+end)
+
+-- Function to update button texts
+local function updateButtonTexts()
+	for i, item in ipairs(pickupItems) do
+		pickupButtons[item[1]].Text = "Pickup " .. item[2] .. " (" .. selectedItemType .. ")"
+	end
+end
+
+local function closeDropdown()
+	dropdownFrame.Visible = false
+end
+
+-- Page switching
+local currentPage = 1
+
+pageButton.MouseButton1Click:Connect(function()
+	if currentPage == 1 then
+		page1.Visible = false
+		page2.Visible = true
+		page3.Visible = false
+		titleText.Text = "Page 2: Morphing & Scale"
+		pageButton.Text = "Page 3 →"
+		currentPage = 2
+	elseif currentPage == 2 then
+		page1.Visible = false
+		page2.Visible = false
+		page3.Visible = true
+		titleText.Text = "Page 3: Particle Effects"
+		pageButton.Text = "← Page 1"
+		currentPage = 3
+	else
+		page1.Visible = true
+		page2.Visible = false
+		page3.Visible = false
+		titleText.Text = "Page 1: Pickup & Animations"
+		pageButton.Text = "Page 2 →"
+		currentPage = 1
+	end
+end)
+
+pageButton.MouseEnter:Connect(function()
+	pageButton.BackgroundTransparency = 0
+end)
+pageButton.MouseLeave:Connect(function()
+	pageButton.BackgroundTransparency = 0.5
+end)
+
+-- Minimize/Maximize functionality
+local minimized = false
+local originalSize = frame.Size
+local originalPosition = frame.Position
+
+minimizeButton.MouseButton1Click:Connect(function()
+	if minimized then
+		frame.Size = originalSize
+		frame.Position = originalPosition
+		contentContainer.Visible = true
+		minimizeButton.Text = "−"
+		minimizeButton.TextSize = 18
+		minimized = false
+	else
+		originalSize = frame.Size
+		originalPosition = frame.Position
+		frame.Size = UDim2.new(0, 450, 0, 30)
+		contentContainer.Visible = false
+		minimizeButton.Text = "+"
+		minimizeButton.TextSize = 18
+		minimized = true
+	end
+end)
+
+minimizeButton.MouseEnter:Connect(function()
+	minimizeButton.BackgroundTransparency = 0
+end)
+minimizeButton.MouseLeave:Connect(function()
+	minimizeButton.BackgroundTransparency = 0.5
+end)
+
+-- Dragging variables
+local dragging = false
+local dragStart = nil
+local startPos = nil
+
+local function updateDrag(input)
+	local delta = input.Position - dragStart
+	frame.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
+end
+
+titleBar.InputBegan:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+		dragging = true
+		dragStart = input.Position
+		startPos = frame.Position
+		input.Changed:Connect(function()
+			if input.UserInputState == Enum.UserInputState.End then
+				dragging = false
+			end
+		end)
+	end
+end)
+
+titleBar.InputChanged:Connect(function(input)
+	if dragging and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+		updateDrag(input)
+	end
+end)
+
+-- Close button
+closeButton.MouseButton1Click:Connect(function()
+	if rainbowRunning then
+		stopRainbow()
+	end
+	if morphingRunning then
+		stopMorphing()
+	end
+	if splashRunning then
+		stopSplash()
+	end
+	if diveRunning then
+		stopDive()
+	end
+	if dustRunning then
+		stopDust()
+	end
+	screenGui:Destroy()
+end)
+
+closeButton.MouseEnter:Connect(function()
+	closeButton.BackgroundTransparency = 0
+end)
+closeButton.MouseLeave:Connect(function()
+	closeButton.BackgroundTransparency = 0.5
+end)
+
+-- Close dropdown when clicking outside
+game:GetService("UserInputService").InputBegan:Connect(function(input, gameProcessed)
+	if gameProcessed then return end
+	
+	if input.UserInputType == Enum.UserInputType.MouseButton1 then
+		local mousePos = input.Position
+		local dropdownAbsPos = dropdownFrame.AbsolutePosition
+		local dropdownSize = dropdownFrame.AbsoluteSize
+		local dropdownButtonAbsPos = dropdownButton.AbsolutePosition
+		local dropdownButtonSize = dropdownButton.AbsoluteSize
+		
+		if dropdownFrame.Visible then
+			local clickedOutside = true
+			
+			if mousePos.X >= dropdownButtonAbsPos.X and mousePos.X <= dropdownButtonAbsPos.X + dropdownButtonSize.X and
+			   mousePos.Y >= dropdownButtonAbsPos.Y and mousePos.Y <= dropdownButtonAbsPos.Y + dropdownButtonSize.Y then
+				clickedOutside = false
+			end
+			
+			if mousePos.X >= dropdownAbsPos.X and mousePos.X <= dropdownAbsPos.X + dropdownSize.X and
+			   mousePos.Y >= dropdownAbsPos.Y and mousePos.Y <= dropdownAbsPos.Y + dropdownSize.Y then
+				clickedOutside = false
+			end
+			
+			if clickedOutside then
+				closeDropdown()
+			end
+		end
+	end
+end)
